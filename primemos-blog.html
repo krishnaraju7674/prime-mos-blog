@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blog | PrimeMOS™ Research & Solutions</title>
+  <meta name="description" content="Latest insights on Electronics, AI, and Semiconductors from PrimeMOS Research & Solutions." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #ffffff;
+      --bg-page: #faf8f5;
+      --bg-card: #ffffff;
+      --bg-cream: #fdf5ef;
+      --bg-cream-dark: #f7ede2;
+      --border: #ede8e0;
+      --border-hover: #d4b8a0;
+      --text-primary: #1a1a2e;
+      --text-secondary: #4a5568;
+      --text-muted: #9aa5b4;
+      --orange: #e8622a;
+      --orange-light: #f07845;
+      --orange-bg: #fdf0ea;
+      --orange-bg-hover: #fce4d4;
+      --navy: #1a1a2e;
+      --font-display: 'Poppins', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --radius: 12px;
+      --radius-lg: 18px;
+      --shadow-sm: 0 1px 4px rgba(0,0,0,0.06);
+      --shadow-md: 0 4px 16px rgba(0,0,0,0.08);
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg-page);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.7;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    /* ── NAV (matches PrimeMOS exactly) ── */
+    nav {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: var(--shadow-sm);
+    }
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 5%;
+      display: flex;
+      align-items: center;
+      height: 68px;
+      gap: 32px;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--orange);
+      flex-shrink: 0;
+    }
+    .nav-logo .logo-icon {
+      width: 36px;
+      height: 36px;
+      background: var(--orange-bg);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .nav-logo .tm { font-size: 10px; color: var(--text-muted); vertical-align: super; font-weight: 400; }
+    .nav-search {
+      margin-left: auto;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 6px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      padding: 6px 12px;
+      border-radius: 6px;
+      transition: color 0.2s, background 0.2s;
+    }
+    .nav-links a:hover { color: var(--orange); }
+    .nav-links a.active {
+      color: var(--orange);
+      border-bottom: 2px solid var(--orange);
+      border-radius: 0;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, #fff9f5 0%, #fff 60%, #f5f0ff 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 56px 5% 52px;
+    }
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+    }
+    .hero-text { max-width: 560px; }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--orange);
+      background: var(--orange-bg);
+      padding: 5px 14px;
+      border-radius: 50px;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 4vw, 44px);
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.5px;
+      color: var(--navy);
+      margin-bottom: 16px;
+    }
+    .hero h1 span { color: var(--orange); }
+    .hero-sub {
+      font-size: 16px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      max-width: 480px;
+    }
+    .hero-stats {
+      display: flex;
+      gap: 32px;
+      margin-top: 28px;
+    }
+    .hero-stat .num {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--orange);
+    }
+    .hero-stat .lbl {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .hero-illustration {
+      flex-shrink: 0;
+      width: 220px;
+      height: 220px;
+    }
+
+    /* ── FILTER BAR ── */
+    .filter-bar {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 0 5%;
+    }
+    .filter-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      height: 54px;
+      overflow-x: auto;
+    }
+    .filter-inner::-webkit-scrollbar { display: none; }
+    .tag-btn {
+      padding: 6px 16px;
+      font-size: 13px;
+      font-weight: 500;
+      border-radius: 50px;
+      border: 1.5px solid var(--border);
+      background: transparent;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+      font-family: var(--font-body);
+    }
+    .tag-btn:hover { border-color: var(--orange); color: var(--orange); background: var(--orange-bg); }
+    .tag-btn.active {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: #fff;
+    }
+    .filter-divider { width: 1px; height: 24px; background: var(--border); margin: 0 4px; flex-shrink: 0; }
+    .search-wrap {
+      margin-left: auto;
+      position: relative;
+      flex-shrink: 0;
+    }
+    .search-wrap svg {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+    }
+    .search-input {
+      padding: 7px 14px 7px 34px;
+      font-size: 13px;
+      font-family: var(--font-body);
+      background: var(--bg-page);
+      border: 1.5px solid var(--border);
+      color: var(--text-primary);
+      border-radius: 8px;
+      width: 200px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .search-input::placeholder { color: var(--text-muted); }
+    .search-input:focus { border-color: var(--orange); }
+
+    /* ── MAIN LAYOUT ── */
+    .main-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 5% 64px;
+    }
+
+    /* ── FEATURED ── */
+    .featured-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      margin-bottom: 48px;
+      box-shadow: var(--shadow-md);
+      transition: box-shadow 0.25s;
+    }
+    .featured-card:hover { box-shadow: 0 8px 32px rgba(232,98,42,0.12); }
+
+    .featured-img {
+      background: linear-gradient(135deg, #fff3ec 0%, #fde8d8 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 300px;
+      padding: 40px;
+      position: relative;
+      overflow: hidden;
+    }
+    .featured-img::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 30% 70%, rgba(232,98,42,0.08) 0%, transparent 60%);
+    }
+
+    .featured-body {
+      padding: 36px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 50px;
+      width: fit-content;
+    }
+    .badge-orange { background: var(--orange-bg); color: var(--orange); }
+    .badge-blue { background: #eff6ff; color: #3b82f6; }
+    .badge-green { background: #f0fdf4; color: #16a34a; }
+    .badge-purple { background: #faf5ff; color: #9333ea; }
+    .badge-featured { background: var(--navy); color: #fff; }
+
+    .featured-title {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--navy);
+      transition: color 0.2s;
+    }
+    .featured-title:hover { color: var(--orange); }
+    .featured-excerpt {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+    .post-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+    }
+    .author-chip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .author-avatar {
+      width: 22px; height: 22px;
+      border-radius: 50%;
+      background: var(--orange-bg);
+      border: 1.5px solid var(--orange);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 8px; font-weight: 700; color: var(--orange);
+    }
+    .read-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--orange);
+      margin-top: 6px;
+      transition: gap 0.2s;
+    }
+    .read-link:hover { gap: 10px; }
+
+    /* ── SECTION HEADER ── */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-title::before {
+      content: '';
+      display: block;
+      width: 4px;
+      height: 20px;
+      background: var(--orange);
+      border-radius: 4px;
+    }
+    .view-all {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--orange);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      transition: gap 0.2s;
+    }
+    .view-all:hover { gap: 8px; }
+
+    /* ── BLOG GRID ── */
+    .two-col-layout {
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .blog-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: box-shadow 0.25s, transform 0.2s, border-color 0.25s;
+      cursor: pointer;
+    }
+    .blog-card:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-3px);
+      border-color: var(--border-hover);
+    }
+
+    .card-top {
+      background: var(--bg-cream);
+      padding: 24px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .card-icon {
+      width: 44px; height: 44px;
+      background: #fff;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
+    }
+    .card-body { padding: 20px; display: flex; flex-direction: column; gap: 10px; }
+
+    .card-title {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--navy);
+      transition: color 0.2s;
+    }
+    .blog-card:hover .card-title { color: var(--orange); }
+
+    .card-excerpt {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .card-meta { display: flex; align-items: center; gap: 8px; }
+
+    /* ── SIDEBAR ── */
+    .sidebar { display: flex; flex-direction: column; gap: 20px; }
+
+    .sidebar-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .sidebar-heading {
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Trending in sidebar */
+    .trend-list { display: flex; flex-direction: column; gap: 12px; }
+    .trend-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .trend-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .trend-num {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--orange-bg-hover);
+      min-width: 24px;
+      line-height: 1.2;
+    }
+    .trend-num.top { color: var(--orange); }
+    .trend-title { font-size: 13px; font-weight: 500; color: var(--navy); line-height: 1.4; margin-bottom: 3px; }
+    .trend-meta { font-size: 11px; color: var(--text-muted); }
+
+    /* Topics */
+    .topic-list { display: flex; flex-direction: column; gap: 6px; }
+    .topic-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .topic-item:hover { background: var(--bg-cream); }
+    .topic-name {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 13px; color: var(--text-secondary);
+    }
+    .topic-dot { width: 8px; height: 8px; border-radius: 50%; }
+    .topic-count {
+      font-size: 11px; font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 50px;
+      background: var(--bg-cream);
+      color: var(--text-muted);
+    }
+
+    /* About sidebar card */
+    .about-card-body { font-size: 13px; color: var(--text-secondary); line-height: 1.6; }
+    .about-link {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 12px; font-weight: 600;
+      color: var(--orange); margin-top: 10px;
+    }
+
+    /* ── NEWSLETTER ── */
+    .newsletter-section {
+      background: var(--orange);
+      border-radius: var(--radius-lg);
+      padding: 44px 48px;
+      margin-bottom: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+    }
+    .newsletter-text h3 {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+    .newsletter-text p { font-size: 14px; color: rgba(255,255,255,0.8); }
+    .newsletter-form { display: flex; gap: 10px; flex-shrink: 0; }
+    .newsletter-input {
+      padding: 10px 16px;
+      font-size: 14px;
+      font-family: var(--font-body);
+      background: rgba(255,255,255,0.15);
+      border: 1.5px solid rgba(255,255,255,0.3);
+      color: #fff;
+      border-radius: 8px;
+      width: 240px;
+      outline: none;
+    }
+    .newsletter-input::placeholder { color: rgba(255,255,255,0.6); }
+    .newsletter-input:focus { border-color: rgba(255,255,255,0.7); }
+    .newsletter-btn {
+      padding: 10px 22px;
+      font-size: 14px; font-weight: 700;
+      font-family: var(--font-body);
+      background: #fff;
+      color: var(--orange);
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    .newsletter-btn:hover { opacity: 0.9; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy);
+      padding: 32px 5%;
+    }
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .footer-logo { font-family: var(--font-display); font-size: 16px; font-weight: 700; color: var(--orange); }
+    .footer-copy { font-size: 12px; color: rgba(255,255,255,0.4); }
+    .footer-links { display: flex; gap: 20px; }
+    .footer-links a { font-size: 12px; color: rgba(255,255,255,0.5); transition: color 0.2s; }
+    .footer-links a:hover { color: rgba(255,255,255,0.85); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 960px) {
+      .featured-card { grid-template-columns: 1fr; }
+      .featured-img { min-height: 200px; }
+      .two-col-layout { grid-template-columns: 1fr; }
+      .sidebar { display: none; }
+      .newsletter-section { flex-direction: column; padding: 32px 24px; }
+      .newsletter-form { width: 100%; }
+      .newsletter-input { flex: 1; width: auto; }
+    }
+    @media (max-width: 700px) {
+      .blog-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .hero h1 { font-size: 26px; }
+      .hero-illustration { display: none; }
+    }
+
+    /* ── CHIP ANIMATION ── */
+    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+    .float { animation: float 4s ease-in-out infinite; }
+    @keyframes spin-slow { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+    .spin { animation: spin-slow 18s linear infinite; transform-origin: center; }
+  </style>
+</head>
+<body>
+
+<!-- NAV — matches PrimeMOS -->
+<nav>
+  <div class="nav-inner">
+    <a href="https://primemos.com/home/" class="nav-logo">
+      <div class="logo-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e8622a" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>
+      </div>
+      PrimeMOS<sup class="tm">™</sup>
+    </a>
+    <div class="nav-search">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    </div>
+    <ul class="nav-links">
+      <li><a href="https://primemos.com/home/">Home</a></li>
+      <li><a href="https://primemos.com/services/">Programs & Exploration</a></li>
+      <li><a href="https://primemos.com/research/">Research & Internships</a></li>
+      <li><a href="https://primemos.com/about/">About</a></li>
+      <li><a href="https://primemos.com/events/">Events</a></li>
+      <li><a href="#" class="active">Blog</a></li>
+      <li><a href="https://primemos.com/contact/">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-eyebrow">PrimeMOS Research Blog</div>
+      <h1>Electronics, <span>AI</span> &<br>Semiconductor News</h1>
+      <p class="hero-sub">Research-backed insights on VLSI design, AI hardware, and semiconductor industry trends — written by engineers, for engineers.</p>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="num">39+</div>
+          <div class="lbl">Articles</div>
+        </div>
+        <div class="hero-stat">
+          <div class="num">4</div>
+          <div class="lbl">Topics</div>
+        </div>
+        <div class="hero-stat">
+          <div class="num">Weekly</div>
+          <div class="lbl">Updates</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-illustration float">
+      <svg viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg" width="220" height="220">
+        <!-- Outer ring -->
+        <circle cx="110" cy="110" r="90" fill="none" stroke="#fde8d8" stroke-width="1.5" stroke-dasharray="6 4"/>
+        <!-- Mid ring spinner -->
+        <circle cx="110" cy="110" r="70" fill="none" stroke="#f0c4a8" stroke-width="1" class="spin" stroke-dasharray="10 8"/>
+        <!-- Chip body -->
+        <rect x="62" y="62" width="96" height="96" rx="10" fill="#fff3ec" stroke="#e8622a" stroke-width="2"/>
+        <!-- Chip core -->
+        <rect x="78" y="78" width="64" height="64" rx="6" fill="#fde0cc" stroke="#e8622a" stroke-width="1.5"/>
+        <!-- Label -->
+        <text x="110" y="107" text-anchor="middle" fill="#e8622a" font-size="11" font-family="Poppins,sans-serif" font-weight="700">Prime</text>
+        <text x="110" y="122" text-anchor="middle" fill="#c45a1e" font-size="11" font-family="Poppins,sans-serif" font-weight="700">MOS™</text>
+        <!-- Pins left -->
+        <line x1="32" y1="82" x2="62" y2="82" stroke="#e8622a" stroke-width="2" stroke-linecap="round"/>
+        <line x1="32" y1="97" x2="62" y2="97" stroke="#e8622a" stroke-width="2" stroke-linecap="round"/>
+        <line x1="32" y1="112" x2="62" y2="112" stroke="#e8622a" stroke-width="2" stroke-linecap="round"/>
+        <line x1="32" y1="127" x2="62" y2="127" stroke="#e8622a" stroke-width="2" stroke-linecap="round"/>
+        <line x1="32" y1="138" x2="62" y2="138" stroke="#e8622a" stroke-width="2" stroke-linecap="round"/>
+        <!-- Pins right -->
+        <line x1="158" y1="82" x2="188" y2="82" stroke="#e8622a" stroke-width="2" stroke-linecap="round"/>
+        <line x1="158" y1="97" x2="188" y2="97" stroke="#e8622a" stroke-width="2" stroke-linecap="round"/>
+        <line x1="158" y1="112" x2="188" y2="112" stroke="#e8622a" stroke-width="2" stroke-linecap="round"/>
+        <line x1="158" y1="127" x2="188" y2="127" stroke="#e8622a" stroke-width="2" stroke-linecap="round"/>
+        <line x1="158" y1="138" x2="188" y2="138" stroke="#e8622a" stroke-width="2" stroke-linecap="round"/>
+        <!-- Pins top -->
+        <line x1="82" y1="32" x2="82" y2="62" stroke="#e8622a" stroke-width="2" stroke-linecap="round"/>
+        <line x1="97" y1="32" x2="97" y2="62" stroke="#e8622a" stroke-width="2" stroke-linecap="round"/>
+        <line x1="112" y1="32" x2="112" y2="62" stroke="#e8622a" stroke-width="2" stroke-linecap="round"/>
+        <line x1="127" y1="32" x2="127" y2="62" stroke="#e8622a" stroke-width="2" stroke-linecap="round"/>
+        <line x1="138" y1="32" x2="138" y2="62" stroke="#e8622a" stroke-width="2" stroke-linecap="round"/>
+        <!-- Pins bottom -->
+        <line x1="82" y1="158" x2="82" y2="188" stroke="#e8622a" stroke-width="2" stroke-linecap="round"/>
+        <line x1="97" y1="158" x2="97" y2="188" stroke="#e8622a" stroke-width="2" stroke-linecap="round"/>
+        <line x1="112" y1="158" x2="112" y2="188" stroke="#e8622a" stroke-width="2" stroke-linecap="round"/>
+        <line x1="127" y1="158" x2="127" y2="188" stroke="#e8622a" stroke-width="2" stroke-linecap="round"/>
+        <line x1="138" y1="158" x2="138" y2="188" stroke="#e8622a" stroke-width="2" stroke-linecap="round"/>
+        <!-- Corner dots -->
+        <circle cx="62" cy="62" r="4" fill="#e8622a"/>
+        <circle cx="158" cy="62" r="4" fill="#e8622a"/>
+        <circle cx="62" cy="158" r="4" fill="#e8622a"/>
+        <circle cx="158" cy="158" r="4" fill="#e8622a"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- FILTER BAR -->
+<div class="filter-bar">
+  <div class="filter-inner">
+    <button class="tag-btn active" onclick="filterPosts('all',this)">All Topics</button>
+    <button class="tag-btn" onclick="filterPosts('ai',this)">Artificial Intelligence</button>
+    <button class="tag-btn" onclick="filterPosts('semiconductors',this)">Semiconductors</button>
+    <button class="tag-btn" onclick="filterPosts('electronics',this)">Electronics</button>
+    <button class="tag-btn" onclick="filterPosts('vlsi',this)">VLSI & EDA</button>
+    <div class="filter-divider"></div>
+    <div class="search-wrap">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input class="search-input" type="text" placeholder="Search articles..." oninput="searchPosts(this.value)" />
+    </div>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main-wrap">
+
+  <!-- FEATURED -->
+  <div class="featured-card" data-category="semiconductors">
+    <div class="featured-img">
+      <svg viewBox="0 0 280 240" width="280" xmlns="http://www.w3.org/2000/svg">
+        <rect x="20" y="20" width="240" height="200" rx="12" fill="none" stroke="#f0c4a8" stroke-width="1" stroke-dasharray="5 4"/>
+        <rect x="80" y="60" width="120" height="120" rx="8" fill="#fff" stroke="#e8622a" stroke-width="2"/>
+        <rect x="96" y="76" width="88" height="88" rx="5" fill="#fdf0ea" stroke="#e8622a" stroke-width="1.5"/>
+        <text x="140" y="117" text-anchor="middle" fill="#e8622a" font-size="13" font-family="Poppins,sans-serif" font-weight="700">2nm</text>
+        <text x="140" y="133" text-anchor="middle" fill="#c45a1e" font-size="10" font-family="Poppins,sans-serif">TSMC N2</text>
+        <!-- circuit lines -->
+        <line x1="20" y1="100" x2="80" y2="100" stroke="#f0c4a8" stroke-width="1.5"/>
+        <line x1="20" y1="120" x2="80" y2="120" stroke="#f0c4a8" stroke-width="1.5"/>
+        <line x1="20" y1="140" x2="80" y2="140" stroke="#f0c4a8" stroke-width="1.5"/>
+        <line x1="200" y1="100" x2="260" y2="100" stroke="#f0c4a8" stroke-width="1.5"/>
+        <line x1="200" y1="120" x2="260" y2="120" stroke="#f0c4a8" stroke-width="1.5"/>
+        <line x1="200" y1="140" x2="260" y2="140" stroke="#f0c4a8" stroke-width="1.5"/>
+        <line x1="100" y1="20" x2="100" y2="60" stroke="#f0c4a8" stroke-width="1.5"/>
+        <line x1="120" y1="20" x2="120" y2="60" stroke="#f0c4a8" stroke-width="1.5"/>
+        <line x1="160" y1="20" x2="160" y2="60" stroke="#f0c4a8" stroke-width="1.5"/>
+        <line x1="100" y1="180" x2="100" y2="220" stroke="#f0c4a8" stroke-width="1.5"/>
+        <line x1="120" y1="180" x2="120" y2="220" stroke="#f0c4a8" stroke-width="1.5"/>
+        <line x1="160" y1="180" x2="160" y2="220" stroke="#f0c4a8" stroke-width="1.5"/>
+        <!-- dots -->
+        <circle cx="80" cy="100" r="3" fill="#e8622a"/>
+        <circle cx="80" cy="120" r="3" fill="#e8622a"/>
+        <circle cx="80" cy="140" r="3" fill="#e8622a"/>
+        <circle cx="200" cy="100" r="3" fill="#e8622a"/>
+        <circle cx="200" cy="120" r="3" fill="#e8622a"/>
+        <circle cx="200" cy="140" r="3" fill="#e8622a"/>
+      </svg>
+    </div>
+    <div class="featured-body">
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <span class="badge badge-featured">⭐ Featured</span>
+        <span class="badge badge-orange">Semiconductors</span>
+      </div>
+      <a href="#" class="featured-title">TSMC's 2nm Node Enters Risk Production — What It Means for India's Chip Ambitions</a>
+      <p class="featured-excerpt">TSMC has officially entered risk production on its N2 node, packing 1.7× more transistors than N3E. With India's semiconductor mission gaining momentum and ISMC's fab plans still alive, here's what the global node race means for domestic VLSI engineers.</p>
+      <div class="post-meta">
+        <div class="author-chip">
+          <div class="author-avatar">PM</div>
+          <span>PrimeMOS Research</span>
+        </div>
+        <span>·</span>
+        <span>June 12, 2026</span>
+        <span>·</span>
+        <span>7 min read</span>
+      </div>
+      <a href="#" class="read-link">
+        Read article
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <!-- GRID + SIDEBAR -->
+  <div class="two-col-layout">
+    <div>
+      <div class="section-header">
+        <div class="section-title">Latest Articles</div>
+        <a href="#" class="view-all">View all <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+      </div>
+
+      <div class="blog-grid" id="blog-grid">
+
+        <div class="blog-card" data-category="ai">
+          <div class="card-top">
+            <div class="card-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9333ea" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+            </div>
+            <div>
+              <span class="badge badge-purple" style="font-size:10px; padding:3px 10px;">Artificial Intelligence</span>
+              <div class="card-title" style="margin-top:8px;">Google DeepMind's AlphaChip 2.0 Automates RTL-to-GDSII with RL</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <p class="card-excerpt">The second iteration of AlphaChip reportedly cuts physical design time from weeks to hours. We break down the RL reward formulation and what it means for EDA vendors like Cadence and Synopsys.</p>
+            <div class="card-footer">
+              <div class="card-meta">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                June 10, 2026
+              </div>
+              <div class="card-meta">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                5 min read
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="blog-card" data-category="electronics">
+          <div class="card-top">
+            <div class="card-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="1.8"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            </div>
+            <div>
+              <span class="badge badge-green" style="font-size:10px; padding:3px 10px;">Electronics</span>
+              <div class="card-title" style="margin-top:8px;">GaN Power Devices Are Replacing Silicon MOSFETs in EV Chargers</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <p class="card-excerpt">Gallium Nitride switches at 5× the frequency of Si MOSFETs, enabling smaller magnetics and higher efficiency. A technical breakdown of GaN's gate driver requirements in 22kW OBC designs.</p>
+            <div class="card-footer">
+              <div class="card-meta">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                June 8, 2026
+              </div>
+              <div class="card-meta">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                6 min read
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="blog-card" data-category="vlsi">
+          <div class="card-top">
+            <div class="card-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>
+            </div>
+            <div>
+              <span class="badge badge-blue" style="font-size:10px; padding:3px 10px;">VLSI & EDA</span>
+              <div class="card-title" style="margin-top:8px;">OpenLane 3.0 Released — Open-Source RTL-to-GDSII Gets PDK-Agnostic Flow</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <p class="card-excerpt">The Efabless team shipped OpenLane 3.0 with support for Sky130, GF180, and partial TSMC PDK integration. We walk through the Nix-based toolchain setup and what changes for academic tape-outs.</p>
+            <div class="card-footer">
+              <div class="card-meta">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                June 5, 2026
+              </div>
+              <div class="card-meta">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                8 min read
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="blog-card" data-category="ai">
+          <div class="card-top">
+            <div class="card-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9333ea" stroke-width="1.8"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+            </div>
+            <div>
+              <span class="badge badge-purple" style="font-size:10px; padding:3px 10px;">Artificial Intelligence</span>
+              <div class="card-title" style="margin-top:8px;">Edge AI on Microcontrollers: Running LLMs on STM32 with TinyML</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <p class="card-excerpt">A 1B parameter LLM now fits in 512KB of SRAM thanks to 4-bit GPTQ quantization and weight streaming. PrimeMOS explores the feasibility for IoT and embedded control applications.</p>
+            <div class="card-footer">
+              <div class="card-meta">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                June 3, 2026
+              </div>
+              <div class="card-meta">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                9 min read
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="blog-card" data-category="semiconductors">
+          <div class="card-top">
+            <div class="card-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e8622a" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </div>
+            <div>
+              <span class="badge badge-orange" style="font-size:10px; padding:3px 10px;">Semiconductors</span>
+              <div class="card-title" style="margin-top:8px;">India Semiconductor Mission — FY2026 Progress and What's Next for Domestic Fabs</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <p class="card-excerpt">MeitY has approved three semiconductor units under the ISM scheme. This is where each facility stands on construction milestones, equipment procurement, and first-wafer targets for 2027.</p>
+            <div class="card-footer">
+              <div class="card-meta">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                May 30, 2026
+              </div>
+              <div class="card-meta">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                10 min read
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="blog-card" data-category="electronics">
+          <div class="card-top">
+            <div class="card-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="1.8"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            </div>
+            <div>
+              <span class="badge badge-green" style="font-size:10px; padding:3px 10px;">Electronics</span>
+              <div class="card-title" style="margin-top:8px;">Clock Domain Crossing Failures — A Practical Guide for VLSI Students</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <p class="card-excerpt">CDC violations cause over 30% of silicon re-spins. This hands-on guide covers synchronizer design, metastability MTBF calculation, and how to catch these in simulation before tape-out.</p>
+            <div class="card-footer">
+              <div class="card-meta">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                May 28, 2026
+              </div>
+              <div class="card-meta">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                11 min read
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <p id="no-results" style="display:none; color:#9aa5b4; font-size:14px; padding:24px 0; text-align:center;">No articles found. Try a different search or filter.</p>
+    </div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-card">
+        <div class="sidebar-heading">Trending Now</div>
+        <div class="trend-list">
+          <div class="trend-item">
+            <div class="trend-num top">01</div>
+            <div>
+              <div class="trend-title">TSMC's 2nm Node Enters Risk Production</div>
+              <div class="trend-meta">Semiconductors · 3.2k reads</div>
+            </div>
+          </div>
+          <div class="trend-item">
+            <div class="trend-num top">02</div>
+            <div>
+              <div class="trend-title">India Semiconductor Mission FY2026</div>
+              <div class="trend-meta">Semiconductors · 2.8k reads</div>
+            </div>
+          </div>
+          <div class="trend-item">
+            <div class="trend-num">03</div>
+            <div>
+              <div class="trend-title">AlphaChip 2.0 Automates VLSI Design</div>
+              <div class="trend-meta">AI · 2.1k reads</div>
+            </div>
+          </div>
+          <div class="trend-item">
+            <div class="trend-num">04</div>
+            <div>
+              <div class="trend-title">GaN Power Devices in EV Chargers</div>
+              <div class="trend-meta">Electronics · 1.9k reads</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-card">
+        <div class="sidebar-heading">Browse Topics</div>
+        <div class="topic-list">
+          <div class="topic-item"><span class="topic-name"><span class="topic-dot" style="background:#9333ea;"></span>Artificial Intelligence</span><span class="topic-count">12</span></div>
+          <div class="topic-item"><span class="topic-name"><span class="topic-dot" style="background:#e8622a;"></span>Semiconductors</span><span class="topic-count">9</span></div>
+          <div class="topic-item"><span class="topic-name"><span class="topic-dot" style="background:#16a34a;"></span>Electronics</span><span class="topic-count">8</span></div>
+          <div class="topic-item"><span class="topic-name"><span class="topic-dot" style="background:#3b82f6;"></span>VLSI & EDA</span><span class="topic-count">6</span></div>
+          <div class="topic-item"><span class="topic-name"><span class="topic-dot" style="background:#f59e0b;"></span>Research Papers</span><span class="topic-count">4</span></div>
+        </div>
+      </div>
+
+      <div class="sidebar-card">
+        <div class="sidebar-heading">About the Blog</div>
+        <div class="about-card-body">Research-backed articles on VLSI, AI hardware, and semiconductor industry developments — written by engineers at PrimeMOS, for engineers.</div>
+        <a href="https://primemos.com/about/" class="about-link">About PrimeMOS <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+      </div>
+    </aside>
+  </div>
+
+  <!-- NEWSLETTER -->
+  <div class="newsletter-section" style="margin-top: 48px;">
+    <div class="newsletter-text">
+      <h3>Stay ahead of the silicon curve</h3>
+      <p>Weekly digest of semiconductor news, AI hardware, and VLSI insights — curated by PrimeMOS researchers.</p>
+    </div>
+    <div class="newsletter-form">
+      <input class="newsletter-input" type="email" placeholder="your@email.com" />
+      <button class="newsletter-btn">Subscribe</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">PrimeMOS™</div>
+    <span class="footer-copy">© 2026 PrimeMOS™ Research & Solutions. MSME Registered, Govt. of India.</span>
+    <div class="footer-links">
+      <a href="https://primemos.com/home/">Home</a>
+      <a href="https://primemos.com/research/">Research</a>
+      <a href="https://primemos.com/contact/">Contact</a>
+      <a href="https://primemos.com/privacy/">Privacy</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function filterPosts(category, btn) {
+    document.querySelectorAll('.tag-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.blog-card').forEach(card => {
+      card.style.display = (category === 'all' || card.dataset.category === category) ? 'block' : 'none';
+    });
+    checkEmpty();
+  }
+  function searchPosts(query) {
+    const q = query.toLowerCase().trim();
+    document.querySelectorAll('.blog-card').forEach(card => {
+      card.style.display = (!q || card.textContent.toLowerCase().includes(q)) ? 'block' : 'none';
+    });
+    checkEmpty();
+  }
+  function checkEmpty() {
+    const visible = [...document.querySelectorAll('.blog-card')].filter(c => c.style.display !== 'none').length;
+    document.getElementById('no-results').style.display = visible === 0 ? 'block' : 'none';
+  }
+</script>
+
+</body>
+</html>
